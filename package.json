@@ -1,0 +1,24 @@
+{
+  "name": "qa-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright checks for SauceDemo and JSONPlaceholder",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "qa": "npm ci && npx playwright install chromium && npm run typecheck && npm test",
+    "test": "playwright test",
+    "test:web": "playwright test --project=web",
+    "test:api": "playwright test --project=api",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "investigate": "node reports/reproduce.cjs",
+    "score:agent": "node agent-evals/score.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

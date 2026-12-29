@@ -1,0 +1,96 @@
+{
+  "started": "2026-12-29T12:16:41.002Z",
+  "site": "https://www.saucedemo.com/",
+  "platform": "linux-x64",
+  "chromium": "158.0.8127.0",
+  "playwright": "1.66.1",
+  "observations": [
+    {
+      "id": "B01",
+      "account": "standard_user",
+      "steps": [
+        {
+          "file": "B01-cart.png",
+          "url": "https://www.saucedemo.com/cart.html",
+          "checkoutEnabled": true
+        },
+        {
+          "file": "B01-overview.png",
+          "url": "https://www.saucedemo.com/checkout-step-two.html",
+          "rows": 0,
+          "total": "Total: $0.00"
+        },
+        {
+          "file": "B01-confirmation.png",
+          "url": "https://www.saucedemo.com/checkout-complete.html",
+          "message": "Thank you for your order!"
+        }
+      ],
+      "items": []
+    },
+    {
+      "id": "B02",
+      "account": "standard_user",
+      "steps": [
+        {
+          "file": "B02-empty.png",
+          "url": "https://www.saucedemo.com/checkout-step-one.html",
+          "firstName": "Case",
+          "lastName": "Demo",
+          "postalCode": "",
+          "error": "Error: Postal Code is required"
+        },
+        {
+          "file": "B02-spaces.png",
+          "url": "https://www.saucedemo.com/checkout-step-one.html",
+          "firstName": "Case",
+          "lastName": "Demo",
+          "postalCode": "   ",
+          "length": 3
+        },
+        {
+          "file": "B02-overview.png",
+          "url": "https://www.saucedemo.com/checkout-step-two.html",
+          "rows": 1,
+          "total": "Total: $32.39"
+        }
+      ],
+      "items": [
+        "Sauce Labs Backpack"
+      ]
+    },
+    {
+      "id": "B03",
+      "account": "problem_user",
+      "steps": [
+        {
+          "file": "B03-before.png",
+          "url": "https://www.saucedemo.com/checkout-step-one.html",
+          "firstName": "Case",
+          "lastName": "",
+          "postalCode": ""
+        },
+        {
+          "file": "B03-after.png",
+          "url": "https://www.saucedemo.com/checkout-step-one.html",
+          "typedIntoLastName": "Demo",
+          "firstName": "o",
+          "lastName": "",
+          "postalCode": "12345"
+        },
+        {
+          "file": "B03-validation.png",
+          "url": "https://www.saucedemo.com/checkout-step-one.html",
+          "firstName": "o",
+          "lastName": "",
+          "postalCode": "12345",
+          "error": "Error: Last Name is required"
+        }
+      ],
+      "items": [
+        "Sauce Labs Backpack"
+      ]
+    }
+  ],
+  "finished": "2026-12-29T12:17:13.313Z"
+}
