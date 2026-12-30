@@ -5,11 +5,37 @@ const { join } = require('node:path');
 const { platform, arch } = require('node:os');
 const output = 'artifacts/observations';
 const site = 'https://www.saucedemo.com/';
+// Keep the browser investigation limited to the demo and its public fonts.
+const allowedOrigins = new Set([new URL(site).origin, 'https://fonts.googleapis.com', 'https://fonts.gstatic.com']);
 const proxy = process.env.PW_PROXY ? { server: process.env.PW_PROXY } : undefined;
 selectors.setTestIdAttribute('data-test');
 
+// Keep the visible product name independent of its image and alt text.
+async function inventoryEvidence(page) {
+  const cards = page.getByTestId('inventory-item');
+  await cards.first().waitFor();
+  await page.waitForFunction(() => {
+    const items = [...document.querySelectorAll('[data-test="inventory-item"]')];
+    return items.length > 0 && items.every(card => {
+      const image = card.querySelector('img');
+      return !image || image.complete;
+    });
+  }, undefined, { timeout: 15_000 });
+  const products = await cards.evaluateAll(items => items.map(card => {
+    const img = card.querySelector('img');
+    return {
+      productName: card.querySelector('[data-test="inventory-item-name"]').textContent.trim(),
+      alt: img?.alt ?? null,
+      imageSource: img?.getAttribute('src') ?? null,
+      imageLoaded: Boolean(img?.complete && img.naturalWidth > 0)
+    };
+  }));
+  const sources = products.map(product => product.imageSource).filter(Boolean);
+  return { totalProducts: products.length, uniqueImageCount: new Set(sources).size, products };
+}
+
 async function observe(browser, id, account) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 850 } });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 850 }, serviceWorkers: 'block' });
   const field = name => page.getByTestId(name);
   const record = { id, account, steps: [] };
   const capture = async (step, details = {}) => {
@@ -24,11 +50,20 @@ async function observe(browser, id, account) {
   });
 
   try {
+    await page.route('**/*', route => {
+      const origin = new URL(route.request().url()).origin;
+      return allowedOrigins.has(origin) ? route.continue() : route.abort();
+    });
     await page.goto(site, { waitUntil: 'domcontentloaded', timeout: 45_000 });
     await field('username').fill(account);
     await field('password').fill('secret_sauce');
     await field('login-button').click();
     await field('inventory-list').waitFor();
+    if (id === 'B04') {
+      const step = account === 'standard_user' ? 'standard' : 'inventory';
+      await capture(step, { account, ...await inventoryEvidence(page) });
+      return record;
+    }
     if (id !== 'B01') {
       await field('add-to-cart-sauce-labs-backpack').click();
       await field('shopping-cart-badge').waitFor();
@@ -89,10 +124,32 @@ async function main() {
     observations: []
   };
   try {
-    for (const id of ['B01', 'B02', 'B03']) {
-      const item = await observe(browser, id, id === 'B03' ? 'problem_user' : 'standard_user');
+    for (const id of ['B01', 'B02', 'B03', 'B04']) {
+      const account = ['B03', 'B04'].includes(id) ? 'problem_user' : 'standard_user';
+      const item = await observe(browser, id, account);
+      if (id === 'B04') {
+        // Use a separate session and compare by product name, independent of sort order.
+        const control = await observe(browser, id, 'standard_user');
+        const baseline = control.steps[0];
+        const actual = item.steps[0];
+        const expected = new Map(baseline.products.map(p => [p.productName, p.imageSource]));
+        item.differentImages = actual.products
+          .filter(p => expected.has(p.productName) && expected.get(p.productName) !== p.imageSource)
+          .map(p => p.productName);
+        item.steps.push(baseline);
+      }
       log.observations.push(item);
-      console.log(id, item.steps.at(-1));
+      if (id === 'B04') {
+        for (const step of item.steps) {
+          console.log(id, step.account, {
+            file: step.file, products: step.totalProducts, uniqueImageCount: step.uniqueImageCount,
+            loadedImages: step.products.filter(p => p.imageLoaded).length
+          });
+        }
+        console.log(id, 'Products with different images across accounts', item.differentImages);
+      } else {
+        console.log(id, item.steps.at(-1));
+      }
     }
     log.finished = new Date().toISOString();
     await writeFile(join(output, 'observations.json'), JSON.stringify(log, null, 2) + '\n');

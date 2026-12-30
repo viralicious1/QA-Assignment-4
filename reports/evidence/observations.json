@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-29T12:16:41.002Z",
+  "started": "2026-12-30T20:06:44.777Z",
   "site": "https://www.saucedemo.com/",
   "platform": "linux-x64",
   "chromium": "158.0.8127.0",
@@ -90,7 +90,111 @@
       "items": [
         "Sauce Labs Backpack"
       ]
+    },
+    {
+      "id": "B04",
+      "account": "problem_user",
+      "steps": [
+        {
+          "file": "B04-inventory.png",
+          "url": "https://www.saucedemo.com/inventory.html",
+          "account": "problem_user",
+          "totalProducts": 6,
+          "uniqueImageCount": 1,
+          "products": [
+            {
+              "productName": "Sauce Labs Backpack",
+              "alt": "Sauce Labs Backpack",
+              "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Sauce Labs Bike Light",
+              "alt": "Sauce Labs Bike Light",
+              "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Sauce Labs Bolt T-Shirt",
+              "alt": "Sauce Labs Bolt T-Shirt",
+              "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Sauce Labs Fleece Jacket",
+              "alt": "Sauce Labs Fleece Jacket",
+              "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Sauce Labs Onesie",
+              "alt": "Sauce Labs Onesie",
+              "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Test.allTheThings() T-Shirt (Red)",
+              "alt": "Test.allTheThings() T-Shirt (Red)",
+              "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
+              "imageLoaded": true
+            }
+          ]
+        },
+        {
+          "file": "B04-standard.png",
+          "url": "https://www.saucedemo.com/inventory.html",
+          "account": "standard_user",
+          "totalProducts": 6,
+          "uniqueImageCount": 6,
+          "products": [
+            {
+              "productName": "Sauce Labs Backpack",
+              "alt": "Sauce Labs Backpack",
+              "imageSource": "/assets/sauce-backpack-1200x1500-CjRW-Djj.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Sauce Labs Bike Light",
+              "alt": "Sauce Labs Bike Light",
+              "imageSource": "/assets/bike-light-1200x1500-DxcZRFOA.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Sauce Labs Bolt T-Shirt",
+              "alt": "Sauce Labs Bolt T-Shirt",
+              "imageSource": "/assets/bolt-shirt-1200x1500-mR0ldpVS.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Sauce Labs Fleece Jacket",
+              "alt": "Sauce Labs Fleece Jacket",
+              "imageSource": "/assets/sauce-pullover-1200x1500-BfbI-PSd.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Sauce Labs Onesie",
+              "alt": "Sauce Labs Onesie",
+              "imageSource": "/assets/red-onesie-1200x1500-BrSuq0ic.jpg",
+              "imageLoaded": true
+            },
+            {
+              "productName": "Test.allTheThings() T-Shirt (Red)",
+              "alt": "Test.allTheThings() T-Shirt (Red)",
+              "imageSource": "/assets/red-tatt-1200x1500-E-qp6aYf.jpg",
+              "imageLoaded": true
+            }
+          ]
+        }
+      ],
+      "differentImages": [
+        "Sauce Labs Backpack",
+        "Sauce Labs Bike Light",
+        "Sauce Labs Bolt T-Shirt",
+        "Sauce Labs Fleece Jacket",
+        "Sauce Labs Onesie",
+        "Test.allTheThings() T-Shirt (Red)"
+      ]
     }
   ],
-  "finished": "2026-12-29T12:17:13.313Z"
+  "finished": "2026-12-30T20:07:36.956Z"
 }
