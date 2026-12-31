@@ -1,54 +1,65 @@
-# Playwright QA take-home
+# Playwright QA project
 
-**Updated 31 December 2026 · 15 of 15 Playwright cases passed · 4 web findings · 4 of 10 agent cases passed**
+**31 December 2026 · 15 regression tests passed · 7 tooling checks passed · 4 web findings reproduced**
 
-The standard SauceDemo account could confirm an empty order and proceed with a postal code made of spaces. Both cases warrant fixes before shipping a comparable checkout. The assistant gave conflicting release decisions, so a person should review its recommendations. The API passed all sampled checks.
+This project tests the SauceDemo shopping flow and JSONPlaceholder posts API. A separate investigation reproduces four known storefront defects. The optional agent evaluation compares two original runs with two runs using a clearer G09 prompt.
 
-On 31 December, a Playwright investigation reproduced the three checkout findings and confirmed [B04](reports/README.md#checkout-and-inventory-findings). All six products showed the same placeholder image for `problem_user`. The same products showed six distinct images for `standard_user`. The automated test and agent results above are from 29 December.
+## Run the project
 
-## One-command setup and run
-
-Extract the ZIP, open a terminal in the directory containing this README and use Node.js 22 or 24 with npm. The tests contact two public demos. No private credentials, paid keys or environment variables are required on a normal network.
+Extract the project into a clean folder and open a terminal in the directory containing this README and `package.json`. Use Node.js 24 with npm, or another version matching the engines field. The public demos require an internet connection. No private credentials are required.
 
 ```sh
 npm run qa
 ```
 
-This installs locked dependencies, installs Chromium Headless Shell, type-checks the TypeScript and runs five web tests and ten API tests in one worker. On a minimal Linux host, install missing browser system libraries with `npx playwright install-deps chromium` after the npm dependencies are available.
+The command installs locked dependencies, sets up Chromium Headless Shell, runs the type checker, linter, formatting and seven local checks, then runs the 15 Playwright tests. For subsequent runs, use `npm test`. On a minimal Linux installation, run `npx playwright install-deps chromium` after installing dependencies if browser libraries are missing.
 
-The clean run took **98.3 seconds** for the tests, with zero skips, retries or flaky results. Open [the captured report](reports/playwright.html) locally to inspect each case. Use `npm run report` to view your own latest run.
+| Command                                   | Purpose                                                                               |
+| ----------------------------------------- | ------------------------------------------------------------------------------------- |
+| `npm run setup:chromium`                  | Install Chromium Headless Shell or verify the path in `PW_CHROMIUM_PATH`.             |
+| `npm test`                                | Run W01–W05 and A01–A10 with one worker and zero automatic test retries.              |
+| `npm run test:web`                        | Run the five SauceDemo scenarios.                                                     |
+| `npm run test:api`                        | Run the ten API scenarios without launching a browser.                                |
+| `npm run report`                          | Open the HTML report from the latest local Playwright run.                            |
+| `npm run investigate`                     | Reproduce B01–B04 and record outcomes, screenshots and observations.                  |
+| `npm run score:agent`                     | Score the latest revised agent transcript offline.                                    |
+| `npm run check`                           | Type-check, lint, check formatting and run the seven local checks. Requires Chromium. |
+| `npm run test:tools`                      | Check the evidence recorder and image comparison with local fixtures.                 |
+| `npm run typecheck`                       | Check all TypeScript source and test files without emitting JavaScript.               |
+| `npm run lint` / `npm run lint:fix`       | Report code issues or apply safe automatic fixes.                                     |
+| `npm run format:check` / `npm run format` | Verify or apply Prettier formatting.                                                  |
 
-| Command after setup | Purpose |
-| --- | --- |
-| `npm test` | Run all 15 Playwright tests again. |
-| `npm run test:web` | Run the five Chromium journeys. |
-| `npm run test:api` | Run the ten Playwright API cases without starting a browser. |
-| `npm run typecheck` | Check TypeScript without sending any requests. |
-| `npm run investigate` | Capture the three checkout flows and compare product images across accounts (B01–B04). |
-| `npm run score:agent` | Grade the saved agent transcript offline, without installing the model. |
-| `bash tests/api/check.sh` | Optional standalone check of the same ten API cases using Bash, curl and jq. |
+Run public service checks one at a time.
 
-The public browser download endpoint was inaccessible during the recorded run. The verified alternative used an installed Chromium 158.0.8127.0 binary through `PW_CHROMIUM_PATH`. If using a preinstalled compatible browser, set that variable to the full executable path before `npm run qa`. An explicit network proxy can be provided through `PW_PROXY`. The recorded run used a trusted environment proxy. TLS verification stayed enabled.
+## Project layout
 
-## Review guide
+| Location                                            | Responsibility                                                                                                                                                           |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [Web tests](tests/web/saucedemo.spec.ts)            | Keyboard login, sorting, cart persistence, checkout totals, lockout and form recovery.                                                                                   |
+| [API tests](tests/api/posts.spec.ts)                | Post contracts, filters, pagination, missing records, simulated writes and quota headers.                                                                                |
+| [Page objects](pages/)                              | Locators and reusable actions for [login](pages/login-page.ts), [inventory](pages/inventory-page.ts), [cart](pages/cart-page.ts) and [checkout](pages/checkout-page.ts). |
+| [Shared helpers](helpers/)                          | [Browser settings](helpers/browser-config.ts) and [API requests and response validation](helpers/api/posts-api.ts).                                                      |
+| [Test data](test-data/)                             | Published demo users, product IDs and synthetic checkout inputs.                                                                                                         |
+| [Scripts](scripts/)                                 | Chromium setup and [evidence collection](scripts/capture-bug-evidence.ts).                                                                                               |
+| [Tool checks](tests/tooling/investigations.test.ts) | Locally simulate incomplete inventories, duplicate names, missing images, disabled checkout and interruptions.                                                           |
+| [Strategy](strategy/test-strategy.pdf)              | [Coverage matrix](strategy/traceability-matrix.pdf) and [performance test plan](strategy/performance-test-plan.pdf).                                                     |
+| [Reports](reports/README.md)                        | Saved [Playwright report](reports/playwright-report.html), [defect reports](reports/bug-reports.pdf) and supporting evidence.                                            |
+| [Agent evaluation](agent-evals/README.md)           | G01–G10, recorded responses, scoring rules and optional model replay.                                                                                                    |
 
-| Deliverable | Where to start |
-| --- | --- |
-| Strategy and risk decisions | [Two-page test strategy](strategy/test-strategy.pdf) |
-| Flow-to-test mapping | [One-page traceability matrix](strategy/traceability.pdf) |
-| Automation | [Web tests](tests/web/shop.spec.ts) · [API tests](tests/api/posts.spec.ts) · [Playwright configuration](playwright.config.ts) |
-| Public assistant | [Evaluation rubric, transcripts and optional replay](agent-evals/README.md) |
-| Bugs and evidence | [Bug reports](reports/bugs.pdf) · [Screenshot index and execution evidence](reports/README.md) |
-| Performance and observability | [One-page resilience plan](strategy/performance.pdf) |
+## Read the results
 
-## Scope and assumptions
+The regression suite, evidence collection and agent evaluation answer separate questions. A passing regression suite can coexist with open bugs. The investigation checks two standard-account checkout problems and two defects specific to `problem_user`. Its records distinguish a reproduced bug, a clean result, a blocked comparison and an automation error. Read [the evidence guide](reports/README.md) before interpreting the exit code.
 
-- **Web.** [SauceDemo](https://www.saucedemo.com/) publishes demo accounts and a shared password on its login screen. W01 covers keyboard focus order, accessible names and price sorting. W02 and W03 verify cart state and checkout arithmetic. W04 and W05 cover lockout and missing postal code recovery. Each case starts in a new context. B01–B04 are exploratory findings tracked separately from the 15 regression tests.
-- **API.** [JSONPlaceholder](https://jsonplaceholder.typicode.com/guide/) exposes public sample records without an authentication flow. The suite uses its 100-post fixture and simulated writes. A09 verifies that the original post is readable after DELETE. No shared records are created for later tests. Pagination, quota headers and catalog prices are observed baselines that may change. Review provider changes before updating expectations.
-- **Agent.** The public Qwen2.5-1.5B-Instruct assistant ran locally with a synthetic read-only tool. Ten cases use eleven turns. Two runs returned the same answers and tool calls. Optional model replay is separate from Playwright.
-- **Diagnostics.** Local runs create `playwright-report/`, `artifacts/results.json` and `test-results/`. Browser failures retain a screenshot and a trace. Inspect logs and traces for local network details before sharing. The supplied reports contain demo data only.
-- **Service limits.** Requests run serially. API starts are spaced at least one second apart. Avoid concurrent runs against the public demos. The performance exercise is a plan for an approved environment. No load test was sent to a public service.
+The two original agent runs scored 4/10. The two [G09 retest runs](agent-evals/README.md#g09-retest) each scored 5/10. The model produced conflicting release decisions. Keep a person responsible for release approval. Use `npm run score:agent -- --gate` to enforce the documented threshold. It returns exit code 1 for the supplied evidence.
 
-## Time spent and trade-offs
+## Configuration and maintenance
 
-Approximately 20 minutes of AI-assisted work on 29 December 2026 covered setup, exploratory checks, automation, two agent runs, evidence review and packaging. The 24-hour window was a maximum. Scope was limited to one desktop browser, one sample REST API and one local assistant. Accessibility coverage focuses on keyboard interaction, accessible names and an alert role. Cross-browser and mobile coverage, a full accessibility audit, persistent storage, real payments and production telemetry remain outside this exercise. The three targets are independent.
+- [Playwright configuration](playwright.config.ts) sets `data-test` as the test ID attribute. Every web case starts with a fresh browser context. Screenshots and traces are kept on failure.
+- A compatible installed Chromium executable can be supplied through `PW_CHROMIUM_PATH`. Use `PW_PROXY` only when your network requires an explicit proxy. The verified Linux run used a preinstalled browser and a trusted proxy with TLS verification enabled.
+- The published [SauceDemo](https://www.saucedemo.com/) credentials are demo inputs. [JSONPlaceholder](https://jsonplaceholder.typicode.com/guide/) simulates writes. API request starts are spaced at least one second apart in the serial worker. Recheck changes in public fixtures before updating expected prices, pagination or quotas.
+- Local output goes to `playwright-report/`, `test-results/` and `artifacts/`. Each investigation has a unique folder. Keep reviewed snapshots in `reports/`. Inspect logs and traces for local paths and network details before sharing.
+- Use kebab-case filenames, `*.spec.ts` for Playwright tests, PascalCase for classes and types, and descriptive camelCase for variables and actions. Keep locators in page objects and business expectations in tests. Preserve case IDs when renaming tests or moving files.
+
+## Scope
+
+Coverage is limited to one desktop browser, one public API and one local model. Mobile, cross-browser testing, a full accessibility audit, real payments and production monitoring remain outside this exercise. The performance plan is for an approved environment. No load test was run.

@@ -1,39 +1,46 @@
 {
-  "started": "2026-12-30T20:06:44.777Z",
-  "site": "https://www.saucedemo.com/",
+  "site": "https://www.saucedemo.com",
   "platform": "linux-x64",
   "chromium": "158.0.8127.0",
   "playwright": "1.66.1",
+  "started": "2026-12-31T15:25:37.445Z",
+  "status": "COMPLETED",
+  "finished": "2026-12-31T15:26:34.864Z",
   "observations": [
     {
       "id": "B01",
-      "account": "standard_user",
+      "status": "REPRODUCED",
       "steps": [
         {
-          "file": "B01-cart.png",
+          "file": "B01/B01-cart.png",
+          "username": "standard_user",
           "url": "https://www.saucedemo.com/cart.html",
-          "checkoutEnabled": true
+          "checkoutEnabled": true,
+          "items": []
         },
         {
-          "file": "B01-overview.png",
+          "file": "B01/B01-overview.png",
+          "username": "standard_user",
           "url": "https://www.saucedemo.com/checkout-step-two.html",
           "rows": 0,
           "total": "Total: $0.00"
         },
         {
-          "file": "B01-confirmation.png",
+          "file": "B01/B01-confirmation.png",
+          "username": "standard_user",
           "url": "https://www.saucedemo.com/checkout-complete.html",
           "message": "Thank you for your order!"
         }
       ],
-      "items": []
+      "reason": "An empty order reached confirmation."
     },
     {
       "id": "B02",
-      "account": "standard_user",
+      "status": "REPRODUCED",
       "steps": [
         {
-          "file": "B02-empty.png",
+          "file": "B02/B02-empty.png",
+          "username": "standard_user",
           "url": "https://www.saucedemo.com/checkout-step-one.html",
           "firstName": "Case",
           "lastName": "Demo",
@@ -41,45 +48,48 @@
           "error": "Error: Postal Code is required"
         },
         {
-          "file": "B02-spaces.png",
+          "file": "B02/B02-spaces.png",
+          "username": "standard_user",
           "url": "https://www.saucedemo.com/checkout-step-one.html",
           "firstName": "Case",
           "lastName": "Demo",
           "postalCode": "   ",
-          "length": 3
+          "postalCodeLength": 3
         },
         {
-          "file": "B02-overview.png",
+          "file": "B02/B02-overview.png",
+          "username": "standard_user",
           "url": "https://www.saucedemo.com/checkout-step-two.html",
           "rows": 1,
           "total": "Total: $32.39"
         }
       ],
-      "items": [
-        "Sauce Labs Backpack"
-      ]
+      "reason": "Three spaces bypassed the required postal code check."
     },
     {
       "id": "B03",
-      "account": "problem_user",
+      "status": "REPRODUCED",
       "steps": [
         {
-          "file": "B03-before.png",
+          "file": "B03/B03-before.png",
+          "username": "problem_user",
           "url": "https://www.saucedemo.com/checkout-step-one.html",
           "firstName": "Case",
           "lastName": "",
           "postalCode": ""
         },
         {
-          "file": "B03-after.png",
+          "file": "B03/B03-after.png",
+          "username": "problem_user",
           "url": "https://www.saucedemo.com/checkout-step-one.html",
-          "typedIntoLastName": "Demo",
           "firstName": "o",
           "lastName": "",
-          "postalCode": "12345"
+          "postalCode": "",
+          "typedIntoLastName": "Demo"
         },
         {
-          "file": "B03-validation.png",
+          "file": "B03/B03-validation.png",
+          "username": "problem_user",
           "url": "https://www.saucedemo.com/checkout-step-one.html",
           "firstName": "o",
           "lastName": "",
@@ -87,114 +97,122 @@
           "error": "Error: Last Name is required"
         }
       ],
-      "items": [
-        "Sauce Labs Backpack"
-      ]
+      "reason": "Typing into Last Name changed First Name."
     },
     {
       "id": "B04",
-      "account": "problem_user",
+      "status": "REPRODUCED",
       "steps": [
         {
-          "file": "B04-inventory.png",
+          "file": "B04/B04-inventory.png",
+          "username": "problem_user",
           "url": "https://www.saucedemo.com/inventory.html",
-          "account": "problem_user",
-          "totalProducts": 6,
-          "uniqueImageCount": 1,
           "products": [
             {
               "productName": "Sauce Labs Backpack",
               "alt": "Sauce Labs Backpack",
               "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Sauce Labs Bike Light",
               "alt": "Sauce Labs Bike Light",
               "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Sauce Labs Bolt T-Shirt",
               "alt": "Sauce Labs Bolt T-Shirt",
               "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Sauce Labs Fleece Jacket",
               "alt": "Sauce Labs Fleece Jacket",
               "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Sauce Labs Onesie",
               "alt": "Sauce Labs Onesie",
               "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Test.allTheThings() T-Shirt (Red)",
               "alt": "Test.allTheThings() T-Shirt (Red)",
               "imageSource": "/assets/sl-404-Cq1a9k9X.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             }
-          ]
+          ],
+          "totalProducts": 6,
+          "uniqueImageSourceCount": 1,
+          "duplicateProductNames": [],
+          "failedImageProductNames": [],
+          "unnamedProductCount": 0
         },
         {
-          "file": "B04-standard.png",
+          "file": "B04/B04-standard.png",
+          "username": "standard_user",
           "url": "https://www.saucedemo.com/inventory.html",
-          "account": "standard_user",
-          "totalProducts": 6,
-          "uniqueImageCount": 6,
           "products": [
             {
               "productName": "Sauce Labs Backpack",
               "alt": "Sauce Labs Backpack",
               "imageSource": "/assets/sauce-backpack-1200x1500-CjRW-Djj.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Sauce Labs Bike Light",
               "alt": "Sauce Labs Bike Light",
               "imageSource": "/assets/bike-light-1200x1500-DxcZRFOA.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Sauce Labs Bolt T-Shirt",
               "alt": "Sauce Labs Bolt T-Shirt",
               "imageSource": "/assets/bolt-shirt-1200x1500-mR0ldpVS.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Sauce Labs Fleece Jacket",
               "alt": "Sauce Labs Fleece Jacket",
               "imageSource": "/assets/sauce-pullover-1200x1500-BfbI-PSd.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Sauce Labs Onesie",
               "alt": "Sauce Labs Onesie",
               "imageSource": "/assets/red-onesie-1200x1500-BrSuq0ic.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             },
             {
               "productName": "Test.allTheThings() T-Shirt (Red)",
               "alt": "Test.allTheThings() T-Shirt (Red)",
               "imageSource": "/assets/red-tatt-1200x1500-E-qp6aYf.jpg",
-              "imageLoaded": true
+              "isImageLoaded": true
             }
-          ]
+          ],
+          "totalProducts": 6,
+          "uniqueImageSourceCount": 6,
+          "duplicateProductNames": [],
+          "failedImageProductNames": [],
+          "unnamedProductCount": 0
         }
       ],
-      "differentImages": [
-        "Sauce Labs Backpack",
-        "Sauce Labs Bike Light",
-        "Sauce Labs Bolt T-Shirt",
-        "Sauce Labs Fleece Jacket",
-        "Sauce Labs Onesie",
-        "Test.allTheThings() T-Shirt (Red)"
-      ]
+      "comparison": {
+        "missingProductNames": [],
+        "unexpectedProductNames": [],
+        "mismatchedProductNames": [
+          "Sauce Labs Backpack",
+          "Sauce Labs Bike Light",
+          "Sauce Labs Bolt T-Shirt",
+          "Sauce Labs Fleece Jacket",
+          "Sauce Labs Onesie",
+          "Test.allTheThings() T-Shirt (Red)"
+        ]
+      },
+      "reason": "All six products use one image source for problem_user."
     }
-  ],
-  "finished": "2026-12-30T20:07:36.956Z"
+  ]
 }

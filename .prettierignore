@@ -1,0 +1,11 @@
+node_modules/
+artifacts/
+test-results/
+playwright-report/
+blob-report/
+reports/
+strategy/
+**/package-lock.json
+agent-evals/transcripts/
+agent-evals/rerun.json
+*.gguf

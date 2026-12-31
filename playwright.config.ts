@@ -1,4 +1,11 @@
 import { defineConfig } from '@playwright/test';
+import {
+  launchOptions,
+  proxy,
+  sauceDemoUrl,
+  testIdAttribute,
+  viewport,
+} from './helpers/browser-config';
 
 export default defineConfig({
   testDir: './tests',
@@ -11,15 +18,15 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', { open: 'never' }],
-    ['json', { outputFile: 'artifacts/results.json' }]
+    ['json', { outputFile: 'artifacts/results.json' }],
   ],
   use: {
-    testIdAttribute: 'data-test',
-    proxy: process.env.PW_PROXY ? { server: process.env.PW_PROXY } : undefined,
+    testIdAttribute,
+    proxy,
     actionTimeout: 15_000,
     navigationTimeout: 45_000,
     trace: 'retain-on-failure',
-    screenshot: 'only-on-failure'
+    screenshot: 'only-on-failure',
   },
   projects: [
     {
@@ -27,18 +34,19 @@ export default defineConfig({
       testDir: './tests/web',
       use: {
         browserName: 'chromium',
-        baseURL: 'https://www.saucedemo.com',
-        viewport: { width: 1280, height: 850 },
-        launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH }
-      }
+        baseURL: sauceDemoUrl,
+        serviceWorkers: 'block',
+        viewport,
+        launchOptions,
+      },
     },
     {
       name: 'api',
       testDir: './tests/api',
       use: {
         baseURL: 'https://jsonplaceholder.typicode.com',
-        extraHTTPHeaders: { Accept: 'application/json' }
-      }
-    }
-  ]
+        extraHTTPHeaders: { Accept: 'application/json' },
+      },
+    },
+  ],
 });

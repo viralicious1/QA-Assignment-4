@@ -4,21 +4,35 @@
   "private": true,
   "description": "Playwright checks for SauceDemo and JSONPlaceholder",
   "engines": {
-    "node": ">=20"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "scripts": {
-    "qa": "npm ci && npx playwright install chromium && npm run typecheck && npm test",
+    "qa": "npm ci && npm run setup:chromium && npm run check && npm test",
+    "setup:chromium": "node scripts/setup-chromium.cjs",
     "test": "playwright test",
     "test:web": "playwright test --project=web",
     "test:api": "playwright test --project=api",
+    "test:tools": "node --import tsx --test tests/tooling/investigations.test.ts",
     "report": "playwright show-report",
+    "investigate": "node --import tsx scripts/capture-bug-evidence.ts",
+    "score:agent": "node agent-evals/score-evaluations.mjs",
     "typecheck": "tsc --noEmit",
-    "investigate": "node reports/reproduce.cjs",
-    "score:agent": "node agent-evals/score.mjs"
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:tools"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
     "@types/node": "22.20.8",
-    "typescript": "5.9.3"
+    "eslint": "10.17.0",
+    "eslint-plugin-playwright": "2.12.3",
+    "globals": "16.5.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.18",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0"
   }
 }

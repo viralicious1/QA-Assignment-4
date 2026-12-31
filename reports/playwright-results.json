@@ -81,6 +81,7 @@
           "screenshot": "only-on-failure",
           "browserName": "chromium",
           "baseURL": "https://www.saucedemo.com",
+          "serviceWorkers": "block",
           "viewport": {
             "width": 1280,
             "height": 850
@@ -162,8 +163,8 @@
   },
   "suites": [
     {
-      "title": "web/shop.spec.ts",
-      "file": "web/shop.spec.ts",
+      "title": "web/saucedemo.spec.ts",
+      "file": "web/saucedemo.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
@@ -183,12 +184,22 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 11534,
+                  "duration": 12239,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:19:09.931Z",
+                  "steps": [
+                    {
+                      "title": "Check field labels and sign in using only the keyboard",
+                      "duration": 2668
+                    },
+                    {
+                      "title": "Sort by price and check all six values",
+                      "duration": 491
+                    }
+                  ],
+                  "startTime": "2026-12-31T15:30:35.747Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -196,9 +207,9 @@
               "status": "expected"
             }
           ],
-          "id": "f3cfbb30272ae2b01352-7b38fa43e8a0115267ce",
-          "file": "web/shop.spec.ts",
-          "line": 9,
+          "id": "c2625c6980b843532576-7d83c5d1c50c3430fd4f",
+          "file": "web/saucedemo.spec.ts",
+          "line": 38,
           "column": 1
         },
         {
@@ -217,12 +228,22 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9313,
+                  "duration": 10509,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:19:21.544Z",
+                  "steps": [
+                    {
+                      "title": "Add two products and remove the backpack",
+                      "duration": 1121
+                    },
+                    {
+                      "title": "Reload and verify the remaining bike light",
+                      "duration": 590
+                    }
+                  ],
+                  "startTime": "2026-12-31T15:30:48.208Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -230,9 +251,9 @@
               "status": "expected"
             }
           ],
-          "id": "f3cfbb30272ae2b01352-89738597f75fe8e8a92f",
-          "file": "web/shop.spec.ts",
-          "line": 37,
+          "id": "c2625c6980b843532576-12837187b56db549da23",
+          "file": "web/saucedemo.spec.ts",
+          "line": 73,
           "column": 1
         },
         {
@@ -251,12 +272,30 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10709,
+                  "duration": 11246,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:19:30.868Z",
+                  "steps": [
+                    {
+                      "title": "Sign in and start checkout with one backpack",
+                      "duration": 2201
+                    },
+                    {
+                      "title": "Enter valid customer details",
+                      "duration": 457
+                    },
+                    {
+                      "title": "Check the order line, subtotal, tax and final amount",
+                      "duration": 195
+                    },
+                    {
+                      "title": "Finish the order and verify the cart is empty",
+                      "duration": 1063
+                    }
+                  ],
+                  "startTime": "2026-12-31T15:30:58.723Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -264,9 +303,9 @@
               "status": "expected"
             }
           ],
-          "id": "f3cfbb30272ae2b01352-21c7d1cdc3f75bbc71fe",
-          "file": "web/shop.spec.ts",
-          "line": 55,
+          "id": "c2625c6980b843532576-2cbbb38db6f54eff0c89",
+          "file": "web/saucedemo.spec.ts",
+          "line": 99,
           "column": 1
         },
         {
@@ -285,12 +324,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10185,
+                  "duration": 10848,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:19:41.585Z",
+                  "startTime": "2026-12-31T15:31:09.980Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -298,9 +337,9 @@
               "status": "expected"
             }
           ],
-          "id": "f3cfbb30272ae2b01352-69e5a62adf351123a2d0",
-          "file": "web/shop.spec.ts",
-          "line": 80,
+          "id": "c2625c6980b843532576-507564857cc55dab8037",
+          "file": "web/saucedemo.spec.ts",
+          "line": 134,
           "column": 1
         },
         {
@@ -319,12 +358,26 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 11301,
+                  "duration": 11683,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:19:51.777Z",
+                  "steps": [
+                    {
+                      "title": "Start a single-product checkout",
+                      "duration": 825
+                    },
+                    {
+                      "title": "Submit without a postal code and check the retained names",
+                      "duration": 367
+                    },
+                    {
+                      "title": "Correct the postal code and verify the product survives",
+                      "duration": 228
+                    }
+                  ],
+                  "startTime": "2026-12-31T15:31:20.853Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -332,9 +385,9 @@
               "status": "expected"
             }
           ],
-          "id": "f3cfbb30272ae2b01352-ff0fc8f05f704522f7bf",
-          "file": "web/shop.spec.ts",
-          "line": 92,
+          "id": "c2625c6980b843532576-2478944fa316126b3e8d",
+          "file": "web/saucedemo.spec.ts",
+          "line": 148,
           "column": 1
         }
       ]
@@ -361,12 +414,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2896,
+                  "duration": 3244,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:03.836Z",
+                  "startTime": "2026-12-31T15:31:33.438Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -395,12 +448,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3484,
+                  "duration": 3711,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:06.776Z",
+                  "startTime": "2026-12-31T15:31:36.725Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -429,12 +482,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6607,
+                  "duration": 7601,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:10.265Z",
+                  "startTime": "2026-12-31T15:31:40.454Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -444,7 +497,7 @@
           ],
           "id": "b37e12cd73bb054e2a6c-6ff3ba2b6e1505550bf2",
           "file": "api/posts.spec.ts",
-          "line": 16,
+          "line": 17,
           "column": 1
         },
         {
@@ -463,12 +516,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3190,
+                  "duration": 3550,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:16.891Z",
+                  "startTime": "2026-12-31T15:31:48.066Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -478,7 +531,7 @@
           ],
           "id": "b37e12cd73bb054e2a6c-9cf1ae7c00a9dfc7fba3",
           "file": "api/posts.spec.ts",
-          "line": 26,
+          "line": 34,
           "column": 1
         },
         {
@@ -497,12 +550,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4147,
+                  "duration": 3735,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:20.084Z",
+                  "startTime": "2026-12-31T15:31:51.625Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -512,7 +565,7 @@
           ],
           "id": "b37e12cd73bb054e2a6c-720eab04592c0cbdebd4",
           "file": "api/posts.spec.ts",
-          "line": 31,
+          "line": 39,
           "column": 1
         },
         {
@@ -531,12 +584,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3332,
+                  "duration": 3486,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:24.236Z",
+                  "startTime": "2026-12-31T15:31:55.368Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -546,7 +599,7 @@
           ],
           "id": "b37e12cd73bb054e2a6c-8e79392e17580765f588",
           "file": "api/posts.spec.ts",
-          "line": 36,
+          "line": 44,
           "column": 1
         },
         {
@@ -565,12 +618,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3724,
+                  "duration": 3579,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:27.571Z",
+                  "startTime": "2026-12-31T15:31:58.860Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -580,7 +633,7 @@
           ],
           "id": "b37e12cd73bb054e2a6c-9b9124f186871e67c230",
           "file": "api/posts.spec.ts",
-          "line": 41,
+          "line": 49,
           "column": 1
         },
         {
@@ -599,12 +652,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6168,
+                  "duration": 7907,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:31.300Z",
+                  "startTime": "2026-12-31T15:32:02.447Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -614,7 +667,7 @@
           ],
           "id": "b37e12cd73bb054e2a6c-330dee336a31ab96365e",
           "file": "api/posts.spec.ts",
-          "line": 47,
+          "line": 58,
           "column": 1
         },
         {
@@ -633,12 +686,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6863,
+                  "duration": 9383,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:37.473Z",
+                  "startTime": "2026-12-31T15:32:10.372Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -648,7 +701,7 @@
           ],
           "id": "b37e12cd73bb054e2a6c-c72268cd4abf2011b5a9",
           "file": "api/posts.spec.ts",
-          "line": 55,
+          "line": 70,
           "column": 1
         },
         {
@@ -667,12 +720,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3280,
+                  "duration": 3667,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-29T12:20:44.340Z",
+                  "startTime": "2026-12-31T15:32:19.766Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -682,7 +735,7 @@
           ],
           "id": "b37e12cd73bb054e2a6c-9f83e37bfeb284298a74",
           "file": "api/posts.spec.ts",
-          "line": 62,
+          "line": 79,
           "column": 1
         }
       ]
@@ -690,8 +743,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-29T12:19:09.323Z",
-    "duration": 98326.275,
+    "startTime": "2026-12-31T15:30:34.316Z",
+    "duration": 109180.075,
     "expected": 15,
     "skipped": 0,
     "unexpected": 0,

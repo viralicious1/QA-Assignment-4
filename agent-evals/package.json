@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "description": "Optional replay for the public Qwen assistant, separate from the web and API suite",
-  "scripts": { "replay": "node run.mjs", "score": "node score.mjs" },
-  "dependencies": { "node-llama-cpp": "3.22.5" }
+  "scripts": {
+    "replay": "node run-evaluations.mjs",
+    "score": "node score-evaluations.mjs"
+  },
+  "dependencies": {
+    "node-llama-cpp": "3.22.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
